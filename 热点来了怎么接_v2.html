@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热点来了怎么接：AI蹭热点短视频的做同款方法论</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 全局动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 107, 107, 0.5), 0 0 40px rgba(255, 107, 107, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 107, 107, 0.8), 0 0 60px rgba(255, 107, 107, 0.5);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s infinite;
+            z-index: 1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ddd;
+            text-align: center;
+            margin-bottom: 3rem;
+            z-index: 1;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2rem;
+            animation: float 2s infinite ease-in-out;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        /* Section 通用样式 */
+        section {
+            min-height: 100vh;
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #feca57, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 视频展示区 */
+        .video-showcase {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 9/16;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #888;
+            border: 2px dashed rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .video-info {
+            text-align: center;
+        }
+
+        .video-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #feca57;
+        }
+
+        .video-info p {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* 需求拆解 */
+        .demand-analysis {
+            background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+        }
+
+        .demand-flow {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .demand-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid rgba(255,107,107,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .demand-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b6b;
+            box-shadow: 0 20px 40px rgba(255,107,107,0.3);
+        }
+
+        .demand-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #feca57;
+        }
+
+        .demand-card p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .formula-box {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(254,202,87,0.1));
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid rgba(255,107,107,0.3);
+        }
+
+        .formula-box .formula {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #feca57;
+            line-height: 2;
+        }
+
+        /* 卡点与解法 */
+        .challenges {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        }
+
+        .challenge-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            gap: 40px;
+        }
+
+        .challenge-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border-left: 5px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .challenge-item:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 0 30px rgba(255,107,107,0.3);
+        }
+
+        .challenge-item h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .challenge-item .problem {
+            background: rgba(255,107,107,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-item .problem h4 {
+            color: #feca57;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-item .solution {
+            background: rgba(72,219,251,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .challenge-item .solution h4 {
+            color: #48dbfb;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .challenge-item li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #ccc;
+        }
+
+        .challenge-item li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #feca57;
+        }
+
+        /* 未来展望 */
+        .future {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+        }
+
+        .future-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .future-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid rgba(254,202,87,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .future-card:hover {
+            transform: scale(1.05);
+            border-color: #feca57;
+            box-shadow: 0 20px 60px rgba(254,202,87,0.3);
+        }
+
+        .future-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .future-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #feca57;
+        }
+
+        .future-card p {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 40px 5%;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .demand-flow,
+            .future-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">热点来了怎么接</h1>
+        <p class="hero-subtitle">AI蹭热点短视频的做同款方法论</p>
+        <p class="hero-subtitle" style="font-size: 1.2rem; color: #999;">以酱板鸭×贵小宝武侠为例</p>
+        <div class="scroll-indicator" onclick="document.querySelector('.video-showcase').scrollIntoView({behavior: 'smooth'})">
+            ↓
+        </div>
+    </section>
+
+    <!-- 成品视频展示 -->
+    <section class="video-showcase fade-in">
+        <h2 class="section-title">成品展示</h2>
+        <div class="video-container">
+            <div class="video-placeholder">
+                📹 视频占位区<br>
+                <small style="font-size: 1rem; color: #666; margin-top: 10px;">（请替换为实际视频）</small>
+            </div>
+            <div class="video-info">
+                <h3>雪山救白狐复刻版·陈皮大侠</h3>
+                <p>30秒竖版短视频 | 邵氏兄弟武侠风格 | 3天制作周期</p>
+                <p style="margin-top: 1rem;">完整复刻抖音热点"雪山救白狐"，将酱板鸭替换为贵烟产品元素（陈皮/国酒/咖啡豆），搞笑反差拟人变身，贵州味道江湖。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 需求拆解 -->
+    <section class="demand-analysis fade-in">
+        <h2 class="section-title">从模糊需求到可执行方案</h2>
+        <div class="demand-flow">
+            <div class="demand-card">
+                <h3>客户原始需求</h3>
+                <p>"最近雪山救白狐酱板鸭视频很火，我们想蹭一下这个热点，结合我们的产品元素做一条视频"</p>
+                <p style="margin-top: 1rem; color: #ff6b6b;">❌ 热点驱动，但没说清楚为什么适合品牌</p>
+                <p style="color: #ff6b6b;">❌ 感觉词很多，但没有可执行标准</p>
+            </div>
+
+            <div class="demand-card">
+                <h3>6个关键追问</h3>
+                <p>1. 目标平台/画面比例？</p>
+                <p>2. 完整复刻还是部分借鉴？</p>
+                <p>3. 品牌IP是否出镜？</p>
+                <p>4. 风格偏好？有参考视频吗？</p>
+                <p>5. 产品元素硬植入还是软植入？</p>
+                <p>6. 有没有做得好的同类视频？</p>
+            </div>
+
+            <div class="demand-card">
+                <h3>锁定方向</h3>
+                <p>完整复刻雪山救白狐故事，将"酱板鸭"替换为"陈皮/国酒/咖啡豆"，邵氏兄弟风格的搞笑武侠故事，30秒竖版短视频，抖音首发。</p>
+                <p style="margin-top: 1rem; color: #48dbfb;">✅ 每个词都能直接写进提示词</p>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            <div class="formula">
+                老港片武侠质感 + 贵烟产品元素 + 搞笑反差拟人变身<br>
+                = 贵州味道江湖
+            </div>
+        </div>
+    </section>
+
+    <!-- 卡点与解法 -->
+    <section class="challenges fade-in">
+        <h2 class="section-title">三个核心卡点与破解方法</h2>
+        <div class="challenge-grid">
+
+            <div class="challenge-item">
+                <h3>卡点一：风格迭代耗时60%</h3>
+                <div class="problem">
+                    <h4>问题</h4>
+                    <p>初版提示词生成效果与目标风格偏差大，经历3个阶段迭代：</p>
+                    <ul>
+                        <li>第一稿：画面太"AI感"，色调过暖过饱和，像游戏立绘</li>
+                        <li>第二稿：矫枉过正，胶片划痕过多，服装破烂感太强</li>
+                        <li>第三稿：找到邵氏老电视剧截图作为锚点，逐词拆解特征</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>解法：参考图锚定法</h4>
+                    <ul>
+                        <li>开始前先找3-5张目标风格的真实参考图</li>
+                        <li>逐词拆解：光感、色调、皮肤质感、视觉风格</li>
+                        <li>用技术词汇替代感觉词："VHS磁带质感"而非"有年代感"</li>
+                        <li>建立提示词库，下次直接复用，节省60%时间</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="challenge-item">
+                <h3>卡点二：角色风格不统一</h3>
+                <div class="problem">
+                    <h4>问题</h4>
+                    <p>多角色分开生成，画风容易割裂——角色A偏冷色调，角色B偏暖色调，放在一起明显不像同一个世界。</p>
+                </div>
+                <div class="solution">
+                    <h4>解法：四步风格锁定法</h4>
+                    <ul>
+                        <li>Step 1：先生成最复杂的角色，作为风格基准图</li>
+                        <li>Step 2：确认基准图通过后，提取色调/光感/皮肤质感关键词</li>
+                        <li>Step 3：其余角色提示词末尾统一加入风格锁定词组</li>
+                        <li>Step 4：生成后并排对比，色调差异>20%则重新生成</li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: #feca57;">⚠️ 这个顺序不能颠倒</p>
+                </div>
+            </div>
+
+            <div class="challenge-item">
+                <h3>卡点三：客户改稿2-3轮</h3>
+                <div class="problem">
+                    <h4>问题</h4>
+                    <p>改稿记录：</p>
+                    <ul>
+                        <li>第1轮：脚本没问题，但感觉戛然而止 → 加入第二段视频</li>
+                        <li>第2轮：最后没有总结性 → 根据参考视频重新生成</li>
+                        <li>第3轮：最后画面要加入贵小宝IP角色 → 重新生成</li>
+                    </ul>
+                    <p style="margin-top: 1rem;">根本原因：脚本与IP出镜问题没有提前沟通到位</p>
+                </div>
+                <div class="solution">
+                    <h4>解法：低保真预览前置</h4>
+                    <ul>
+                        <li>正式生成前，先出脚本大纲和角色草图让客户确认方向</li>
+                        <li>客户选图比描述感觉更准确</li>
+                        <li>固化进标准流程，不跳过</li>
+                        <li>预计节省1-2轮方向性改稿</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 未来展望 -->
+    <section class="future fade-in">
+        <h2 class="section-title">未来：从手工作坊到工业化生产</h2>
+        <div class="future-grid">
+
+            <div class="future-card">
+                <div class="icon">🧬</div>
+                <h3>爆款公式沉淀</h3>
+                <p>将"热点来了怎么接"固化为可复用的创意公式：</p>
+                <p style="margin-top: 1rem; text-align: left;">
+                    热点核心元素提取 → 品牌契合度判断 → 创意转化公式 → 快速验证 → 批量生产
+                </p>
+                <p style="margin-top: 1rem; color: #feca57;">下次同类热点，从3天缩短到1天</p>
+            </div>
+
+            <div class="future-card">
+                <div class="icon">📚</div>
+                <h3>提示词库建设</h3>
+                <p>按风格分类建立提示词库：</p>
+                <p style="margin-top: 1rem; text-align: left;">
+                    古装武侠 / 吉卜力 / 皮克斯 / 粘土 / 实景TVC
+                </p>
+                <p style="margin-top: 1rem;">每个风格包含：基底提示词 + 负向提示词 + 已验证的参考图</p>
+                <p style="margin-top: 1rem; color: #feca57;">预计节省60%的风格迭代时间</p>
+            </div>
+
+            <div class="future-card">
+                <div class="icon">⚡</div>
+                <h3>标准化SOP</h3>
+                <p>将本次流程固化为标准作业流程：</p>
+                <p style="margin-top: 1rem; text-align: left;">
+                    6问清单追问 → 风格参考图选定 → 低保真草图确认 → 分层生成（角色→关键帧→视频） → 改稿（最多X轮）
+                </p>
+                <p style="margin-top: 1rem; color: #feca57;">新项目直接套用，减少试错成本</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 贵州中烟 AI短视频工作流 | 内部宣讲资料</p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热点来了怎么接：AI蹭热点短视频方法论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050510;
+  --red:#ff6b6b;
+  --gold:#feca57;
+  --cyan:#48dbfb;
+  --card-bg:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.1);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:#fff;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#0a0a1a;}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+
+/* ANIMATED GRADIENT BG */
+@keyframes gradShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+@keyframes glowPulse{0%,100%{opacity:.7;}50%{opacity:1;}}
+@keyframes counterUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-60px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(60px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideInUp{from{opacity:0;transform:translateY(60px);}to{opacity:1;transform:translateY(0);}}
+@keyframes glitch{
+  0%,100%{clip-path:inset(0 0 100% 0);transform:translate(0);}
+  10%{clip-path:inset(10% 0 60% 0);transform:translate(-3px,1px);}
+  20%{clip-path:inset(40% 0 30% 0);transform:translate(3px,-1px);}
+  30%{clip-path:inset(70% 0 10% 0);transform:translate(-2px,2px);}
+  40%{clip-path:inset(20% 0 50% 0);transform:translate(2px,-2px);}
+  50%{clip-path:inset(0 0 0 0);transform:translate(0);}
+}
+@keyframes barFill{from{width:0;}to{width:var(--target-width);}}
+@keyframes neonFlicker{0%,19%,21%,23%,25%,54%,56%,100%{text-shadow:0 0 10px var(--red),0 0 20px var(--red),0 0 40px var(--red);}20%,24%,55%{text-shadow:none;}}
+@keyframes particleDrift{
+  0%{transform:translate(0,0) scale(1);opacity:.6;}
+  33%{transform:translate(30px,-40px) scale(1.2);opacity:.9;}
+  66%{transform:translate(-20px,20px) scale(.8);opacity:.4;}
+  100%{transform:translate(0,0) scale(1);opacity:.6;}
+}
+
+/* NAV DOTS */
+#nav-dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:1000;display:flex;flex-direction:column;gap:12px;}
+.nav-dot{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer;transition:all .3s;position:relative;}
+.nav-dot.active{background:var(--red);border-color:var(--red);box-shadow:0 0 10px var(--red);}
+.nav-dot:hover{border-color:var(--gold);transform:scale(1.3);}
+.nav-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;color:rgba(255,255,255,.6);opacity:0;transition:opacity .2s;pointer-events:none;}
+.nav-dot:hover::after{opacity:1;}
+
+/* HERO */
+#hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;z-index:0;}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;}
+.hero-tag{display:inline-block;padding:6px 18px;border:1px solid var(--cyan);color:var(--cyan);font-size:.85rem;border-radius:20px;margin-bottom:24px;letter-spacing:2px;animation:glowPulse 2s infinite;}
+.hero-title{font-size:clamp(3rem,8vw,5.5rem);font-weight:900;line-height:1.1;margin-bottom:20px;background:linear-gradient(135deg,var(--red),var(--gold),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;min-height:1.2em;}
+.hero-subtitle{font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(255,255,255,.7);letter-spacing:3px;margin-bottom:12px;}
+.hero-case{font-size:.95rem;color:var(--gold);letter-spacing:1px;opacity:.8;}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.5;animation:float 2s infinite;}
+.hero-scroll span{font-size:.75rem;letter-spacing:2px;color:rgba(255,255,255,.5);}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--cyan));}
+
+/* SECTIONS */
+section{position:relative;padding:100px 40px;overflow:hidden;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-label{font-size:.8rem;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px;opacity:.7;}
+.section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;margin-bottom:60px;position:relative;display:inline-block;}
+.section-title .glitch-wrap{position:relative;display:inline-block;}
+.section-title .glitch-wrap::before,.section-title .glitch-wrap::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;}
+.section-title .glitch-wrap::before{color:var(--red);animation:glitch 4s infinite;animation-delay:.1s;}
+.section-title .glitch-wrap::after{color:var(--cyan);animation:glitch 4s infinite;animation-delay:.2s;}
+
+/* SECTION BG PARTICLES */
+.section-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.s-particle{position:absolute;border-radius:50%;animation:particleDrift linear infinite;}
+
+/* PRODUCT SECTION */
+#product{background:linear-gradient(180deg,#050510 0%,#0a0520 100%);}
+.product-showcase{display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;}
+.video-placeholder{width:min(340px,80vw);aspect-ratio:9/16;background:linear-gradient(135deg,rgba(255,107,107,.1),rgba(72,219,251,.1));border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s;}
+.video-placeholder::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,107,.05),rgba(254,202,87,.05),rgba(72,219,251,.05));background-size:200% 200%;animation:gradShift 4s ease infinite;}
+.video-play{width:60px;height:60px;border-radius:50%;background:rgba(255,107,107,.2);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;transition:all .3s;}
+.video-placeholder:hover .video-play{background:var(--red);transform:scale(1.1);}
+.video-label{font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:1px;}
+.product-info{max-width:400px;}
+.product-title{font-size:1.8rem;font-weight:800;margin-bottom:30px;color:var(--gold);}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;transition:all .3s;}
+.stat-item:hover{border-color:var(--red);transform:translateY(-4px);}
+.stat-num{font-size:1.4rem;font-weight:800;color:var(--red);display:block;}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:4px;}
+
+/* CARDS */
+.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px;}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;transform-style:preserve-3d;cursor:default;}
+.card:hover{border-color:rgba(255,107,107,.4);box-shadow:0 20px 60px rgba(255,107,107,.1);}
+.card-icon{font-size:2rem;margin-bottom:16px;}
+.card-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--gold);}
+.card-body{font-size:.9rem;line-height:1.8;color:rgba(255,255,255,.7);}
+.card-body .bad{color:rgba(255,107,107,.8);font-size:.85rem;margin-top:8px;}
+.card-body .bad::before{content:"❌ ";}
+.card-body ol{padding-left:20px;}
+.card-body ol li{margin-bottom:8px;}
+.card-body .good{color:rgba(72,219,251,.8);font-size:.85rem;margin-top:8px;}
+.card-body .good::before{content:"✅ ";}
+
+/* FORMULA BOX */
+.formula-box{background:linear-gradient(135deg,rgba(255,107,107,.08),rgba(254,202,87,.08),rgba(72,219,251,.08));border:1px solid rgba(254,202,87,.3);border-radius:16px;padding:32px;text-align:center;position:relative;overflow:hidden;}
+.formula-box::before{content:"";position:absolute;inset:-1px;border-radius:16px;background:linear-gradient(135deg,var(--red),var(--gold),var(--cyan));z-index:-1;opacity:.15;}
+.formula-text{font-size:clamp(1rem,2.5vw,1.4rem);font-weight:700;letter-spacing:2px;line-height:2;}
+.formula-text .plus{color:var(--gold);margin:0 12px;}
+.formula-text .eq{color:var(--cyan);margin:0 12px;}
+.formula-text .result{color:var(--red);font-size:1.1em;}
+
+/* BRIEF FORMULA */
+.brief-formula-wrap{max-width:900px;margin:0 auto 64px;padding:40px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:20px;}
+.brief-formula-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:700;}
+.brief-chain{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+.brief-chain-node{padding:12px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.15);border-radius:10px;font-size:.9rem;white-space:nowrap;}
+.brief-chain-node.highlight-red{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4);color:var(--red);font-weight:700;}
+.brief-chain-node.highlight-gold{background:rgba(254,202,87,.12);border-color:rgba(254,202,87,.4);color:var(--gold);font-weight:700;}
+.brief-chain-arrow{color:var(--cyan);font-size:1.2rem;font-weight:700;}
+.brief-final-formula{margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:clamp(1rem,2.2vw,1.3rem);font-weight:700;line-height:2.2;}
+.ff-item{padding:10px 22px;border-radius:10px;display:inline-block;margin:4px;transition:all .25s;position:relative;}
+.ff-item.red{background:rgba(255,107,107,.15);color:var(--red);border:1px solid rgba(255,107,107,.25);}
+.ff-item.gold{background:rgba(254,202,87,.15);color:var(--gold);border:1px solid rgba(254,202,87,.25);}
+.ff-item.cyan{background:rgba(72,219,251,.15);color:var(--cyan);border:1px solid rgba(72,219,251,.25);}
+.ff-item.purple{background:rgba(108,92,231,.15);color:#a29bfe;border:1px solid rgba(108,92,231,.25);}
+.ff-item.clickable{cursor:pointer;user-select:none;}
+.ff-item.clickable::after{content:"▾";font-size:.7em;margin-left:6px;opacity:.6;transition:transform .25s;}
+.ff-item.clickable:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.ff-item.clickable.active::after{transform:rotate(180deg);opacity:1;}
+.ff-item.clickable.red.active{background:rgba(255,107,107,.3);box-shadow:0 0 20px rgba(255,107,107,.4);}
+.ff-item.clickable.gold.active{background:rgba(254,202,87,.3);box-shadow:0 0 20px rgba(254,202,87,.4);}
+.ff-item.clickable.cyan.active{background:rgba(72,219,251,.3);box-shadow:0 0 20px rgba(72,219,251,.4);}
+.ff-item.clickable.purple.active{background:rgba(108,92,231,.3);box-shadow:0 0 20px rgba(108,92,231,.4);}
+.ff-plus{color:var(--gold);margin:0 8px;font-size:1.1em;}
+.ff-eq{color:var(--cyan);margin:0 12px;font-size:1.2em;}
+.ff-result{color:var(--red);font-size:1.15em;padding:8px 20px;background:rgba(255,107,107,.2);border-radius:10px;display:inline-block;margin-left:8px;}
+
+/* MODULE EXPAND */
+.module-content{overflow:hidden;transform-origin:top center;}
+@keyframes moduleIn{from{opacity:0;transform:translateY(-16px) scaleY(.96);}to{opacity:1;transform:translateY(0) scaleY(1);}}
+.module-content.entering{animation:moduleIn .35s cubic-bezier(.4,0,.2,1) forwards;}
+/* left border color per type */
+.module-content#module-emotion{border-left:3px solid var(--red);}
+.module-content#module-structure{border-left:3px solid var(--gold);}
+.module-content#module-symbol{border-left:3px solid var(--cyan);}
+.module-content#module-identity{border-left:3px solid #a29bfe;}
+
+/* BRIEF MODULES */
+.brief-modules{display:grid;gap:40px;margin-top:48px;}
+.brief-mod{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all .4s;}
+.brief-mod:hover{border-color:rgba(254,202,87,.3);box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.brief-mod-tag{display:inline-block;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:1px;margin-bottom:16px;}
+.brief-mod-tag.red{background:rgba(255,107,107,.2);color:var(--red);}
+.brief-mod-tag.gold{background:rgba(254,202,87,.2);color:var(--gold);}
+.brief-mod-tag.cyan{background:rgba(72,219,251,.2);color:var(--cyan);}
+.brief-mod-tag.purple{background:rgba(108,92,231,.2);color:#a29bfe;}
+.brief-mod-title{font-size:1.3rem;font-weight:800;margin-bottom:24px;color:rgba(255,255,255,.9);}
+
+/* EMOTION LAYERS */
+.emotion-layers{display:flex;flex-direction:column;gap:20px;}
+.emotion-row{display:flex;align-items:center;gap:16px;padding:16px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid rgba(255,255,255,.06);}
+.emotion-badge{padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:700;white-space:nowrap;flex-shrink:0;}
+.emotion-badge.expect{background:rgba(254,202,87,.2);color:var(--gold);}
+.emotion-badge.twist{background:rgba(255,107,107,.2);color:var(--red);}
+.emotion-badge.release{background:rgba(72,219,251,.2);color:var(--cyan);}
+.emotion-content{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85rem;}
+.emotion-trigger{color:rgba(255,255,255,.6);}
+.emotion-arrow{color:var(--gold);font-weight:700;}
+.emotion-result{color:rgba(255,255,255,.85);font-weight:600;}
+
+/* VIDEO WATERFALL */
+.video-waterfall{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:20px;}
+.vw-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transition:all .3s;}
+.vw-item:hover{transform:translateY(-4px);border-color:var(--gold);}
+.vw-item.tall{grid-row:span 2;}
+.vw-placeholder{aspect-ratio:9/16;background:linear-gradient(135deg,rgba(255,107,107,.08),rgba(254,202,87,.08));display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.vw-label{padding:8px;text-align:center;font-size:.75rem;background:rgba(0,0,0,.4);color:rgba(255,255,255,.7);}
+
+/* SYMBOL GRID */
+.symbol-grid{display:flex;align-items:center;gap:24px;margin-top:20px;}
+.symbol-center{flex-shrink:0;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#6c5ce7);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;text-align:center;line-height:1.4;box-shadow:0 10px 40px rgba(72,219,251,.3);}
+.symbol-items{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;}
+.symbol-item{padding:12px;background:rgba(72,219,251,.08);border:1px solid rgba(72,219,251,.2);border-radius:10px;text-align:center;font-size:.85rem;transition:all .3s;}
+.symbol-item:hover{background:rgba(72,219,251,.15);border-color:var(--cyan);transform:scale(1.05);}
+
+/* IDENTITY LIST */
+.identity-list{display:flex;flex-direction:column;gap:16px;margin-top:20px;}
+.identity-row{display:flex;align-items:center;gap:16px;padding:16px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid rgba(255,255,255,.06);}
+.identity-type{padding:10px 18px;background:rgba(108,92,231,.2);border-radius:8px;font-size:.85rem;font-weight:700;color:#a29bfe;white-space:nowrap;flex-shrink:0;}
+.identity-arrow{color:var(--gold);font-weight:700;flex-shrink:0;}
+.identity-output{flex:1;font-size:.85rem;color:rgba(255,255,255,.7);}
+
+@media(max-width:768px){
+  .brief-chain{flex-direction:column;}
+  .emotion-row{flex-direction:column;align-items:flex-start;}
+  .symbol-grid{flex-direction:column;}
+  .symbol-center{width:100px;height:100px;}
+  .identity-row{flex-direction:column;align-items:flex-start;}
+}
+
+/* CHALLENGES */
+.challenge-block{margin-bottom:60px;opacity:0;transform:translateY(40px);transition:all .7s;}
+.challenge-block.visible{opacity:1;transform:translateY(0);}
+.challenge-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.challenge-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0;}
+.challenge-title{font-size:1.4rem;font-weight:800;}
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:768px){.challenge-grid{grid-template-columns:1fr;}}
+.problem-box,.solution-box{border-radius:12px;padding:24px;}
+.problem-box{background:rgba(255,107,107,.06);border:1px solid rgba(255,107,107,.2);}
+.solution-box{background:rgba(72,219,251,.06);border:1px solid rgba(72,219,251,.2);}
+.box-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;font-weight:700;}
+.problem-box .box-label{color:var(--red);}
+.solution-box .box-label{color:var(--cyan);}
+.box-content{font-size:.9rem;line-height:1.9;color:rgba(255,255,255,.75);}
+.box-content .step{display:flex;gap:10px;margin-bottom:8px;}
+.box-content .step-num{color:var(--gold);font-weight:700;flex-shrink:0;}
+.prompt-block{margin-top:16px;background:rgba(0,0,0,.4);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:16px;font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.6);font-family:monospace;}
+.warn-note{margin-top:12px;color:var(--gold);font-size:.85rem;}
+
+/* THUMBNAIL + LIGHTBOX */
+.thumb-wrap{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.1);transition:all .3s;}
+.thumb-wrap:hover{border-color:var(--gold);transform:scale(1.02);}
+.thumb-wrap:hover .thumb-overlay{opacity:1;}
+.thumb-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.thumb-label{padding:6px 10px;font-size:.75rem;color:rgba(255,255,255,.6);background:rgba(0,0,0,.5);text-align:center;}
+.thumb-overlay{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:1.5rem;}
+.chat-img-mini{width:52px;height:52px;border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .2s;flex-shrink:0;}
+.chat-img-mini:hover{transform:scale(1.1);}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 0 80px rgba(0,0,0,.8);animation:lbIn .25s cubic-bezier(.4,0,.2,1);}
+@keyframes lbIn{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
+#lightbox-close{position:absolute;top:24px;right:32px;font-size:2rem;color:rgba(255,255,255,.6);cursor:pointer;line-height:1;transition:color .2s;}
+#lightbox-close:hover{color:#fff;}
+#lightbox-hint{position:absolute;bottom:24px;font-size:.8rem;color:rgba(255,255,255,.3);}
+
+/* CHALLENGE 2 PLACEHOLDERS */
+.ch2-video-placeholder{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#000;}
+.ch2-video-inner{aspect-ratio:9/16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.ch2-video-label{font-size:.75rem;color:rgba(255,255,255,.4);padding:6px 0;text-align:center;background:rgba(0,0,0,.4);}
+.ch2-video{width:100%;aspect-ratio:9/16;display:block;object-fit:cover;}
+.ch2-img-placeholder{width:100%;border-radius:10px;border:2px dashed rgba(72,219,251,.3);background:rgba(72,219,251,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 0;margin-bottom:14px;color:rgba(72,219,251,.6);font-size:.8rem;}
+.ch2-placeholder-label{font-size:.8rem;}
+.ch2-gif-placeholder{width:100%;border-radius:10px;border:2px dashed rgba(254,202,87,.3);background:rgba(254,202,87,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 0;color:rgba(254,202,87,.6);position:relative;overflow:hidden;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.ch2-gif-shimmer{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(254,202,87,.08),transparent);animation:shimmer 2s infinite;}
+
+/* CHALLENGE 3 PLACEHOLDERS */
+.ch3-placeholder{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;}
+.ch3-placeholder.img{border:2px dashed rgba(255,107,107,.3);background:rgba(255,107,107,.04);padding:24px 0;color:rgba(255,107,107,.6);}
+.ch3-placeholder.vid{border:2px dashed rgba(72,219,251,.3);background:rgba(72,219,251,.04);padding:32px 0;color:rgba(72,219,251,.6);}
+.ch3-placeholder.sm{padding:20px 0;}
+.ch3-label{font-size:.75rem;}
+.ch3-shimmer{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(72,219,251,.08),transparent);animation:shimmer 2.5s infinite;}
+.ch3-img-row{display:grid;gap:12px;margin-top:12px;}
+.ch3-img-row.single{grid-template-columns:1fr;}
+.ch3-img-row.double{grid-template-columns:1fr 1fr;}
+@media(max-width:600px){.ch3-img-row.double{grid-template-columns:1fr;}}
+
+/* AGENT CHAT */
+.agent-chat{margin-top:24px;display:flex;flex-direction:column;gap:16px;}
+.chat-msg{display:flex;gap:12px;align-items:flex-start;}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;}
+.user-avatar{background:linear-gradient(135deg,var(--red),var(--gold));color:#fff;}
+.ai-avatar{background:linear-gradient(135deg,var(--cyan),#6c5ce7);color:#fff;}
+.chat-bubble{max-width:75%;padding:14px 18px;border-radius:16px;font-size:.85rem;line-height:1.7;position:relative;}
+.user-bubble{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.25);border-radius:16px 16px 4px 16px;color:rgba(255,255,255,.85);}
+.ai-bubble{background:rgba(72,219,251,.08);border:1px solid rgba(72,219,251,.2);border-radius:16px 16px 16px 4px;color:rgba(255,255,255,.75);}
+.chat-img-thumb{display:inline-block;padding:6px 12px;background:rgba(0,0,0,.3);border-radius:6px;margin-bottom:8px;font-size:.8rem;}
+.chat-img-row{display:flex;gap:8px;margin-bottom:10px;}
+.chat-img-mini{width:40px;height:40px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.ai-reply-section{margin-bottom:16px;}
+.ai-reply-section:last-child{margin-bottom:0;}
+.ai-reply-heading{font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:10px;letter-spacing:.5px;}
+.ai-reply-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{display:inline-block;padding:4px 10px;background:rgba(254,202,87,.15);border:1px solid rgba(254,202,87,.3);border-radius:12px;font-size:.75rem;color:rgba(254,202,87,.9);white-space:nowrap;}
+.tag-cyan{background:rgba(72,219,251,.15);border-color:rgba(72,219,251,.3);color:rgba(72,219,251,.9);}
+.ai-reply-divider{height:1px;background:linear-gradient(to right,transparent,rgba(72,219,251,.2),transparent);margin:16px 0;}
+
+/* PROGRESS BARS */
+.progress-item{margin-bottom:20px;}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:.9rem;}
+.progress-label .pct{color:var(--red);font-weight:700;}
+.progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;width:0;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+
+/* TIMELINE */
+#timeline-section{background:linear-gradient(180deg,#0a0520 0%,#050510 100%);}
+.timeline-scroll-wrap{overflow-x:auto;padding-bottom:20px;cursor:grab;}
+.timeline-scroll-wrap:active{cursor:grabbing;}
+.timeline-scroll-wrap::-webkit-scrollbar{height:3px;}
+.timeline-scroll-wrap::-webkit-scrollbar-thumb{background:var(--red);}
+.timeline-track{display:flex;gap:0;min-width:max-content;position:relative;padding:40px 60px;}
+.timeline-track::before{content:"";position:absolute;top:50%;left:60px;right:60px;height:2px;background:linear-gradient(to right,var(--red),var(--gold),var(--cyan));transform:translateY(-50%);}
+.timeline-node{display:flex;flex-direction:column;align-items:center;width:280px;position:relative;}
+.timeline-dot{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 15px var(--gold);z-index:1;margin-bottom:20px;flex-shrink:0;}
+.timeline-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;width:240px;transition:all .3s;}
+.timeline-card:hover{border-color:var(--gold);transform:translateY(-8px);}
+.timeline-stage{font-size:.75rem;letter-spacing:2px;color:var(--gold);margin-bottom:8px;}
+.timeline-name{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.timeline-desc{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.7;}
+.timeline-node:nth-child(even) .timeline-card{margin-top:60px;}
+.timeline-node:nth-child(even) .timeline-dot{order:-1;margin-bottom:0;margin-top:20px;}
+
+/* FUTURE CARDS */
+#future{background:linear-gradient(180deg,#050510 0%,#0a0520 100%);}
+.future-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.future-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all .4s;position:relative;overflow:hidden;}
+.future-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--red),var(--gold),var(--cyan));}
+.future-card:hover{transform:translateY(-8px);border-color:rgba(254,202,87,.3);box-shadow:0 30px 80px rgba(254,202,87,.08);}
+.future-icon{font-size:2.5rem;margin-bottom:20px;}
+.future-title{font-size:1.2rem;font-weight:800;margin-bottom:16px;color:var(--gold);}
+.future-body{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.65);}
+.future-body .flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.future-body .flow-item{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.78rem;color:rgba(255,255,255,.6);}
+
+/* FOOTER */
+footer{background:#020208;border-top:1px solid var(--border);padding:40px;text-align:center;color:rgba(255,255,255,.3);font-size:.85rem;letter-spacing:2px;}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s;}
+.reveal.from-left{transform:translateX(-60px);}
+.reveal.from-right{transform:translateX(60px);}
+.reveal.visible{opacity:1;transform:translate(0);}
+
+/* COUNTER */
+.counter-val{display:inline-block;}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav id="nav-dots">
+  <div class="nav-dot active" data-section="hero" data-label="开始"></div>
+  <div class="nav-dot" data-section="product" data-label="成品展示"></div>
+  <div class="nav-dot" data-section="brief" data-label="需求拆解"></div>
+  <div class="nav-dot" data-section="challenges" data-label="三个卡点"></div>
+  <div class="nav-dot" data-section="future" data-label="未来展望"></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">以酱板鸭×贵小宝武侠为例</div>
+    <h1 class="hero-title" id="typewriter-title"></h1>
+    <p class="hero-subtitle">AI蹭热点短视频的做同款方法论</p>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- SECTION 1: 成品展示 -->
+<section id="product">
+  <div class="section-particles" id="particles-product"></div>
+  <div class="section-inner">
+    <div class="section-label">SHOWCASE</div>
+    <h2 class="section-title reveal">
+      <span class="glitch-wrap" data-text="成品展示">成品展示</span>
+    </h2>
+    <div class="product-showcase">
+      <div class="video-showcase-wrap reveal from-left">
+        <video class="showcase-video" controls playsinline preload="metadata" onloadedmetadata="console.log('Video loaded')" onerror="console.error('Video load error', this.error)">
+          <source src="成品展示/v3.0.mp4" type="video/mp4">
+          您的浏览器不支持视频播放
+        </video>
+      </div>
+      <div class="product-info reveal from-right">
+        <div class="product-title">雪山救白狐复刻版<br>陈皮大侠</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-num">30<span style="font-size:.9rem">秒</span></span>
+            <div class="stat-label">竖版短视频</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" style="color:var(--gold)">邵氏</span>
+            <div class="stat-label">武侠风格</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" style="color:var(--cyan)"><span class="counter-val" data-target="3">0</span><span style="font-size:.9rem">天</span></span>
+            <div class="stat-label">制作周期</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" style="color:var(--gold)">1-2<span style="font-size:.9rem">轮</span></span>
+            <div class="stat-label">改稿次数</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: 从模糊需求到可执行方案 -->
+<section id="brief" style="background:linear-gradient(180deg,#0a0520 0%,#050510 100%);">
+  <div class="section-particles" id="particles-brief"></div>
+  <div class="section-inner">
+    <div class="section-label">BRIEF DECODING</div>
+    <h2 class="section-title reveal">
+      <span class="glitch-wrap" data-text="从模糊需求到可执行方案">从模糊需求到可执行方案</span>
+    </h2>
+
+    <!-- 客户原始需求 单卡 -->
+    <div class="card reveal" id="tilt-card-1" style="max-width:680px;margin:0 auto 56px;">
+      <div class="card-icon">💬</div>
+      <div class="card-title">客户原始需求</div>
+      <div class="card-body">
+        <p style="color:rgba(255,255,255,.85);font-style:italic;margin-bottom:16px;">"最近雪山救白狐酱板鸭视频很火，我们想蹭一下这个热点，结合我们的产品元素做一条视频"</p>
+        <p class="bad">热点驱动但没说清楚为什么适合品牌</p>
+        <p class="bad">感觉词很多但没有可执行标准</p>
+      </div>
+    </div>
+
+    <!-- 公式推导 -->
+    <div class="brief-formula-wrap reveal">
+      <div class="brief-formula-label">原热点框架</div>
+      <div class="brief-chain">
+        <div class="brief-chain-node">雪山救狐</div>
+        <div class="brief-chain-arrow">→</div>
+        <div class="brief-chain-node">狐仙报恩</div>
+        <div class="brief-chain-arrow">→</div>
+        <div class="brief-chain-node highlight-red">反转是酱板鸭</div>
+      </div>
+      <div class="brief-formula-label" style="margin-top:28px;">品牌套用</div>
+      <div class="brief-chain">
+        <div class="brief-chain-node">雪山救狐</div>
+        <div class="brief-chain-arrow">→</div>
+        <div class="brief-chain-node">狐仙报恩</div>
+        <div class="brief-chain-arrow">→</div>
+        <div class="brief-chain-node highlight-gold">反转是自家产品 / 品牌符号</div>
+      </div>
+      <div class="brief-final-formula reveal">
+        <span class="ff-item red clickable" data-module="emotion">借情绪</span>
+        <span class="ff-plus">+</span>
+        <span class="ff-item gold clickable" data-module="structure">套结构</span>
+        <span class="ff-plus">+</span>
+        <span class="ff-item cyan clickable" data-module="symbol">换符号</span>
+        <span class="ff-plus">+</span>
+        <span class="ff-item purple clickable" data-module="identity">贴身份</span>
+        <span class="ff-eq">=</span>
+        <span class="ff-result">安全爆款内容</span>
+      </div>
+      <p style="text-align:center;font-size:.8rem;color:rgba(255,255,255,.4);margin-top:16px;">💡 点击上方任意模块查看详情</p>
+    </div>
+
+    <!-- 四个展开模块（默认隐藏） -->
+    <div class="brief-modules" style="margin-top:32px;">
+
+      <!-- 借情绪 -->
+      <div class="brief-mod module-content" id="module-emotion" style="display:none;">
+        <div class="brief-mod-tag red">借情绪</div>
+        <div class="brief-mod-title">这个热点的核心情绪只有 3 层</div>
+        <div class="emotion-layers">
+          <div class="emotion-row">
+            <div class="emotion-badge expect">期待</div>
+            <div class="emotion-content">
+              <div class="emotion-trigger">雪山、白狐、古风、报恩</div>
+              <div class="emotion-arrow">→</div>
+              <div class="emotion-result">大家以为会是唯美、感动、仙气</div>
+            </div>
+          </div>
+          <div class="emotion-row">
+            <div class="emotion-badge twist">反转</div>
+            <div class="emotion-content">
+              <div class="emotion-trigger">结果出来是酱板鸭</div>
+              <div class="emotion-arrow">→</div>
+              <div class="emotion-result">瞬间破功、搞笑、荒诞、反差好笑</div>
+            </div>
+          </div>
+          <div class="emotion-row">
+            <div class="emotion-badge release">释放</div>
+            <div class="emotion-content">
+              <div class="emotion-trigger">严肃唯美 × 接地气土味</div>
+              <div class="emotion-arrow">→</div>
+              <div class="emotion-result">轻松、解压、好玩、想模仿</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 套结构 -->
+      <div class="brief-mod module-content" id="module-structure" style="display:none;">
+        <div class="brief-mod-tag gold">套结构</div>
+        <div class="brief-mod-title">同款结构，5 秒一个反转</div>
+        <div class="video-waterfall">
+          <div class="vw-item"><div class="vw-placeholder">📹</div><div class="vw-label">原版</div></div>
+          <div class="vw-item tall"><div class="vw-placeholder">📹</div><div class="vw-label">复刻 ①</div></div>
+          <div class="vw-item"><div class="vw-placeholder">📹</div><div class="vw-label">复刻 ②</div></div>
+          <div class="vw-item tall"><div class="vw-placeholder">📹</div><div class="vw-label">复刻 ③</div></div>
+          <div class="vw-item"><div class="vw-placeholder">📹</div><div class="vw-label">复刻 ④</div></div>
+        </div>
+      </div>
+
+      <!-- 换符号 -->
+      <div class="brief-mod module-content" id="module-symbol" style="display:none;">
+        <div class="brief-mod-tag cyan">换符号</div>
+        <div class="brief-mod-title">酱板鸭 = 万能接口</div>
+        <div class="symbol-grid">
+          <div class="symbol-center">酱板鸭<br><span style="font-size:.75rem;opacity:.5;">原始符号</span></div>
+          <div class="symbol-items">
+            <div class="symbol-item">陈皮精华</div>
+            <div class="symbol-item">国酒</div>
+            <div class="symbol-item">咖啡豆</div>
+            <div class="symbol-item">贵小宝 IP</div>
+            <div class="symbol-item">品牌 Logo</div>
+            <div class="symbol-item">任意产品</div>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.45);margin-top:16px;text-align:center;">只要能承接"反转"情绪，任何品牌符号都能替换</p>
+      </div>
+
+      <!-- 贴身份 -->
+      <div class="brief-mod module-content" id="module-identity" style="display:none;">
+        <div class="brief-mod-tag purple">贴身份</div>
+        <div class="brief-mod-title">按账号调性输出</div>
+        <div class="identity-list">
+          <div class="identity-row">
+            <div class="identity-type">品牌卖货号</div>
+            <div class="identity-arrow">→</div>
+            <div class="identity-output">反转结尾直接挂产品链接，转化优先</div>
+          </div>
+          <div class="identity-row">
+            <div class="identity-type">官方正能量号</div>
+            <div class="identity-arrow">→</div>
+            <div class="identity-output">反转结尾换成品牌价值观 slogan，正能量收尾</div>
+          </div>
+          <div class="identity-row">
+            <div class="identity-type">搞笑玩梗号</div>
+            <div class="identity-arrow">→</div>
+            <div class="identity-output">反转加倍荒诞，结尾留梗引发二创</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /brief-modules -->
+  </div>
+</section>
+
+<!-- SECTION 3: 三个核心卡点 -->
+<section id="challenges">
+  <div class="section-particles" id="particles-challenges"></div>
+  <div class="section-inner">
+    <div class="section-label">CORE CHALLENGES</div>
+    <h2 class="section-title reveal">
+      <span class="glitch-wrap" data-text="三个核心卡点">三个核心卡点</span>
+    </h2>
+
+    <!-- Challenge 1 -->
+    <div class="challenge-block" id="ch1">
+      <div class="challenge-header">
+        <div class="challenge-num">01</div>
+        <div class="challenge-title">卡点一：视觉风格如何复刻</div>
+      </div>
+      <div class="challenge-grid">
+        <div class="problem-box">
+          <div class="box-label">问题</div>
+          <div class="box-content">
+            <p>初版提示词生成效果与目标风格偏差大，经历3个阶段迭代</p>
+            <br>
+            <p>第一稿：画面太"AI感"，色调过暖过饱和，像游戏立绘</p>
+            <p>第二稿：矫枉过正，胶片划痕过多，服装破烂感太强</p>
+            <br>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+              <div class="thumb-wrap" onclick="openLightbox('卡点一/一稿.png')">
+                <img src="卡点一/一稿.png" alt="一稿" class="thumb-img">
+                <div class="thumb-overlay">🔍</div>
+                <div class="thumb-label">一稿</div>
+              </div>
+              <div class="thumb-wrap" onclick="openLightbox('卡点一/二稿.png')">
+                <img src="卡点一/二稿.png" alt="二稿" class="thumb-img">
+                <div class="thumb-overlay">🔍</div>
+                <div class="thumb-label">二稿</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">解法：参考图锚定法</div>
+          <div class="box-content">
+            <div class="step"><span class="step-num">①</span><span>开始前先找3-5张目标风格的真实参考图</span></div>
+            <div class="step"><span class="step-num">②</span><span>逐词拆解：光感、色调、皮肤质感、视觉风格</span></div>
+            <!-- Agent 对话 -->
+            <div class="agent-chat">
+              <!-- 用户消息1：一张图 -->
+              <div class="chat-msg user">
+                <div class="chat-avatar user-avatar">我</div>
+                <div class="chat-bubble user-bubble">
+                  <div class="chat-img-thumb" onclick="openLightbox('卡点一/1.jpg')" style="cursor:pointer;padding:0;background:none;">
+                    <img src="卡点一/1.jpg" alt="参考图" style="width:80px;height:80px;object-fit:cover;border-radius:8px;display:block;">
+                  </div>
+                  帮我分析这张图的风格，并给我锁定风格的提示词
+                </div>
+              </div>
+              <!-- AI 回复1 -->
+              <div class="chat-msg ai">
+                <div class="chat-avatar ai-avatar">AI</div>
+                <div class="chat-bubble ai-bubble">
+                  超现实日系治愈风，纯白猫咪独自坐在全息镭射质感的地铁座椅上，空荡的日式复古列车内部，巨大车窗框住粉橘色晚霞云海，点缀细碎星光。画面为 90 年代复古胶卷摄影质感，厚重胶片颗粒，柔焦虚化，暖调褪色滤镜，柔和镜头光晕，低饱和马卡龙配色，漫射柔光，电影感纵深构图，景深清晰，细节拉满，8K 分辨率，2:3 画幅。
+                </div>
+              </div>
+              <!-- 用户消息2：四张图 -->
+              <div class="chat-msg user">
+                <div class="chat-avatar user-avatar">我</div>
+                <div class="chat-bubble user-bubble">
+                  <div class="chat-img-row">
+                    <div class="chat-img-mini" onclick="openLightbox('卡点一/1.jpg')" style="cursor:pointer;padding:0;background:none;border:none;">
+                      <img src="卡点一/1.jpg" alt="图1" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">
+                    </div>
+                    <div class="chat-img-mini" onclick="openLightbox('卡点一/2.jpg')" style="cursor:pointer;padding:0;background:none;border:none;">
+                      <img src="卡点一/2.jpg" alt="图2" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">
+                    </div>
+                    <div class="chat-img-mini" onclick="openLightbox('卡点一/3.jpg')" style="cursor:pointer;padding:0;background:none;border:none;">
+                      <img src="卡点一/3.jpg" alt="图3" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">
+                    </div>
+                    <div class="chat-img-mini" onclick="openLightbox('卡点一/4.jpg')" style="cursor:pointer;padding:0;background:none;border:none;">
+                      <img src="卡点一/4.jpg" alt="图4" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">
+                    </div>
+                  </div>
+                  分析这四张图的共性，给我视觉风格的关键词
+                </div>
+              </div>
+              <!-- AI 回复2 -->
+              <div class="chat-msg ai">
+                <div class="chat-avatar ai-avatar">AI</div>
+                <div class="chat-bubble ai-bubble">
+                  <div class="ai-reply-section">
+                    <div class="ai-reply-heading">1. 风格锁定关键词</div>
+                    <div class="ai-reply-tags">
+                      <span class="tag">梦核美学</span><span class="tag">柔和超现实主义</span><span class="tag">朦胧柔焦</span><span class="tag">电影高光溢出</span><span class="tag">复古胶片质感</span><span class="tag">马卡龙奶油色调</span><span class="tag">日系治愈风</span><span class="tag">沉浸式纵深透视</span>
+                    </div>
+                  </div>
+                  <div class="ai-reply-divider"></div>
+                  <div class="ai-reply-section">
+                    <div class="ai-reply-heading">2. 环境与质感描述词</div>
+                    <div class="ai-reply-tags">
+                      <span class="tag tag-cyan">通透丁达尔柔光</span><span class="tag tag-cyan">梦幻水波纹光影</span><span class="tag tag-cyan">虹彩镭射质感</span><span class="tag tag-cyan">阈限空寂空间</span><span class="tag tag-cyan">日常空间与自然奇幻元素融合</span><span class="tag tag-cyan">怀旧治愈氛围</span><span class="tag tag-cyan">清透漫射光</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenge 2 -->
+    <div class="challenge-block" id="ch2">
+      <div class="challenge-header">
+        <div class="challenge-num" style="background:linear-gradient(135deg,var(--gold),var(--cyan));">02</div>
+        <div class="challenge-title">卡点二：音色不一致如何解决</div>
+      </div>
+      <div class="challenge-grid">
+        <div class="problem-box">
+          <div class="box-label">问题</div>
+          <div class="box-content">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
+              <div class="ch2-video-placeholder">
+                <video class="ch2-video" controls playsinline preload="metadata">
+                  <source src="卡点二/视频片段A.mp4" type="video/mp4">
+                  无法播放
+                </video>
+                <div class="ch2-video-label">视频片段 A</div>
+              </div>
+              <div class="ch2-video-placeholder">
+                <video class="ch2-video" controls playsinline preload="metadata">
+                  <source src="卡点二/视频片段B.mp4" type="video/mp4">
+                  无法播放
+                </video>
+                <div class="ch2-video-label">视频片段 B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">解法</div>
+          <div class="box-content">
+            <div class="ch2-img-placeholder">
+              <span style="font-size:1.5rem;">🖼️</span>
+              <span class="ch2-placeholder-label">图片占位符</span>
+            </div>
+            <div class="ch2-gif-placeholder">
+              <div class="ch2-gif-shimmer"></div>
+              <span style="font-size:1.5rem;position:relative;z-index:1;">▶</span>
+              <span class="ch2-placeholder-label" style="position:relative;z-index:1;">动图占位符</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenge 3 -->
+    <div class="challenge-block" id="ch3">
+      <div class="challenge-header">
+        <div class="challenge-num" style="background:linear-gradient(135deg,var(--cyan),var(--red));">03</div>
+        <div class="challenge-title">卡点三：角色不一致</div>
+      </div>
+      <div class="challenge-grid">
+        <div class="problem-box">
+          <div class="box-label">问题</div>
+          <div class="box-content">
+            <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+              <div class="ch3-placeholder img">
+                <span style="font-size:1.8rem;">🖼️</span>
+                <span class="ch3-label">图片占位符</span>
+              </div>
+              <div class="ch3-placeholder vid">
+                <div class="ch3-shimmer"></div>
+                <span style="font-size:1.8rem;position:relative;z-index:1;">🎬</span>
+                <span class="ch3-label" style="position:relative;z-index:1;">视频占位符</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">解法</div>
+          <div class="box-content">
+            <div class="step"><span class="step-num">①</span><span>剥离人物与背景，生成四视图</span></div>
+            <div class="ch3-img-row single">
+              <div class="ch3-placeholder img sm">
+                <span style="font-size:1.4rem;">🖼️</span>
+                <span class="ch3-label">四视图占位符</span>
+              </div>
+            </div>
+            <div class="step" style="margin-top:20px;"><span class="step-num">②</span><span>先定动作，再进场景，避免让角色在场景中直接做动作</span></div>
+            <div class="ch3-img-row double">
+              <div class="ch3-placeholder img sm">
+                <span style="font-size:1.4rem;">🖼️</span>
+                <span class="ch3-label">动作图占位符</span>
+              </div>
+              <div class="ch3-placeholder img sm">
+                <span style="font-size:1.4rem;">🖼️</span>
+                <span class="ch3-label">入场图占位符</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: 风格迭代时间线 -->
+<section id="timeline-section">
+  <div class="section-particles" id="particles-timeline"></div>
+  <div class="section-inner">
+    <div class="section-label">STYLE ITERATION</div>
+    <h2 class="section-title reveal">
+      <span class="glitch-wrap" data-text="3阶段风格迭代">3阶段风格迭代</span>
+    </h2>
+    <div class="timeline-scroll-wrap" id="timeline-scroll">
+      <div class="timeline-track">
+        <div class="timeline-node">
+          <div class="timeline-dot" style="background:var(--red);box-shadow:0 0 15px var(--red);"></div>
+          <div class="timeline-card">
+            <div class="timeline-stage">STAGE 01</div>
+            <div class="timeline-name">第一稿：AI感过重</div>
+            <div class="timeline-desc">色调过暖过饱和，像游戏立绘。缺乏胶片质感，人物皮肤过于光滑，背景过于干净。</div>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot" style="background:var(--gold);box-shadow:0 0 15px var(--gold);"></div>
+          <div class="timeline-card">
+            <div class="timeline-stage">STAGE 02</div>
+            <div class="timeline-name">第二稿：矫枉过正</div>
+            <div class="timeline-desc">胶片划痕过多，服装破烂感太强，整体偏向破败风格，与品牌调性不符。</div>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot" style="background:var(--cyan);box-shadow:0 0 15px var(--cyan);"></div>
+          <div class="timeline-card">
+            <div class="timeline-stage">STAGE 03</div>
+            <div class="timeline-name">第三稿：找到锚点</div>
+            <div class="timeline-desc">找到邵氏老电视剧截图作为参考锚点，逐词拆解特征，精准还原60年代港片质感。</div>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="timeline-dot" style="background:linear-gradient(135deg,var(--red),var(--gold));box-shadow:0 0 15px var(--gold);"></div>
+          <div class="timeline-card" style="border-color:rgba(254,202,87,.4);">
+            <div class="timeline-stage" style="color:var(--gold);">FINAL</div>
+            <div class="timeline-name" style="color:var(--gold);">最终版：风格锁定</div>
+            <div class="timeline-desc">特艺彩色高饱和度 + 非自然主义戏剧布光 + 强烈红蓝补色光效 + 老电影胶片颗粒感</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:rgba(255,255,255,.3);font-size:.8rem;margin-top:12px;">← 左右滑动查看完整时间线 →</p>
+  </div>
+</section>
+
+<!-- SECTION 5: 未来展望 -->
+<section id="future">
+  <div class="section-particles" id="particles-future"></div>
+  <div class="section-inner">
+    <div class="section-label">FUTURE ROADMAP</div>
+    <h2 class="section-title reveal">
+      <span class="glitch-wrap" data-text="未来展望">未来展望</span>
+    </h2>
+    <div class="future-cards">
+      <div class="future-card reveal from-left" id="tilt-future-1">
+        <div class="future-icon">🧬</div>
+        <div class="future-title">爆款公式沉淀</div>
+        <div class="future-body">
+          <p>将"热点来了怎么接"固化为可复用的创意公式</p>
+          <div class="flow">
+            <span class="flow-item">热点核心元素提取</span>
+            <span class="flow-item">品牌契合度判断</span>
+            <span class="flow-item">创意转化公式</span>
+            <span class="flow-item">快速验证</span>
+            <span class="flow-item">批量生产</span>
+          </div>
+          <p style="margin-top:16px;color:var(--cyan);">下次同类热点，从3天缩短到<strong>1天</strong></p>
+        </div>
+      </div>
+      <div class="future-card reveal" id="tilt-future-2">
+        <div class="future-icon">📚</div>
+        <div class="future-title">提示词库建设</div>
+        <div class="future-body">
+          <p>按风格分类建立提示词库</p>
+          <div class="flow">
+            <span class="flow-item">古装武侠</span>
+            <span class="flow-item">吉卜力</span>
+            <span class="flow-item">皮克斯</span>
+            <span class="flow-item">粘土</span>
+            <span class="flow-item">实景TVC</span>
+          </div>
+          <p style="margin-top:16px;">每个风格包含：基底提示词 + 负向提示词 + 已验证的参考图</p>
+          <p style="margin-top:8px;color:var(--gold);">预计节省 <span class="counter-val" data-target="60">0</span>% 的风格迭代时间</p>
+        </div>
+      </div>
+      <div class="future-card reveal from-right" id="tilt-future-3">
+        <div class="future-icon">⚡</div>
+        <div class="future-title">标准化SOP</div>
+        <div class="future-body">
+          <div class="flow" style="flex-direction:column;gap:8px;">
+            <span class="flow-item" style="border-radius:8px;">① 6问清单追问</span>
+            <span class="flow-item" style="border-radius:8px;">② 风格参考图选定</span>
+            <span class="flow-item" style="border-radius:8px;">③ 低保真草图确认</span>
+            <span class="flow-item" style="border-radius:8px;">④ 分层生成（角色→关键帧→视频）</span>
+            <span class="flow-item" style="border-radius:8px;">⑤ 改稿（最多X轮）</span>
+          </div>
+          <p style="margin-top:16px;color:var(--cyan);">新项目直接套用，减少试错成本</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 贵州中烟 AI短视频工作流</p>
+</footer>
+
+<script>
+// ============================================================
+// 1. CANVAS PARTICLE SYSTEM (Hero Neural Network)
+// ============================================================
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = {x:null,y:null};
+  const COLORS = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3'];
+  const N = 80, CONNECT_DIST = 150;
+
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function Particle(){
+    this.x = Math.random()*W;
+    this.y = Math.random()*H;
+    this.vx = (Math.random()-.5)*.6;
+    this.vy = (Math.random()-.5)*.6;
+    this.r = Math.random()*2+1;
+    this.color = COLORS[Math.floor(Math.random()*COLORS.length)];
+    this.alpha = Math.random()*.5+.3;
+  }
+
+  Particle.prototype.update = function(){
+    this.x += this.vx;
+    this.y += this.vy;
+    if(this.x<0||this.x>W) this.vx*=-1;
+    if(this.y<0||this.y>H) this.vy*=-1;
+  };
+
+  function init(){
+    resize();
+    particles = [];
+    for(let i=0;i<N;i++) particles.push(new Particle());
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Draw connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<CONNECT_DIST){
+          const alpha=(1-dist/CONNECT_DIST)*.3;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(72,219,251,${alpha})`;
+          ctx.lineWidth=.8;
+          ctx.stroke();
+        }
+      }
+      // Mouse connections
+      if(mouse.x){
+        const dx=particles[i].x-mouse.x;
+        const dy=particles[i].y-mouse.y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<200){
+          const alpha=(1-dist/200)*.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(mouse.x,mouse.y);
+          ctx.strokeStyle=`rgba(255,107,107,${alpha})`;
+          ctx.lineWidth=1;
+          ctx.stroke();
+        }
+      }
+    }
+    // Draw particles
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=p.alpha;
+      ctx.fill();
+      // Glow
+      ctx.shadowBlur=10;
+      ctx.shadowColor=p.color;
+      ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.globalAlpha=1;
+      p.update();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',()=>{resize();});
+  document.addEventListener('mousemove',e=>{
+    const rect=canvas.getBoundingClientRect();
+    mouse.x=e.clientX-rect.left;
+    mouse.y=e.clientY-rect.top;
+  });
+  document.addEventListener('mouseleave',()=>{mouse.x=null;mouse.y=null;});
+  init();
+  draw();
+})();
+
+// ============================================================
+// 2. TYPEWRITER EFFECT
+// ============================================================
+(function(){
+  const el = document.getElementById('typewriter-title');
+  const text = '热点来了怎么接';
+  let i = 0;
+  function type(){
+    if(i<=text.length){
+      el.textContent = text.slice(0,i) + (i<text.length?'|':'');
+      i++;
+      setTimeout(type, i===1?600:120);
+    } else {
+      // Remove cursor after done
+      setTimeout(()=>{ el.textContent=text; },500);
+    }
+  }
+  setTimeout(type, 800);
+})();
+
+// ============================================================
+// 3. SECTION BACKGROUND PARTICLES
+// ============================================================
+(function(){
+  const sections = ['product','brief','challenges','timeline','future'];
+  sections.forEach(id=>{
+    const container = document.getElementById('particles-'+id);
+    if(!container) return;
+    for(let i=0;i<20;i++){
+      const p = document.createElement('div');
+      p.className = 's-particle';
+      const size = Math.random()*4+2;
+      const colors = ['rgba(255,107,107,','rgba(254,202,87,','rgba(72,219,251,'];
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const alpha = Math.random()*.15+.05;
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random()*100}%;top:${Math.random()*100}%;
+        background:${color+alpha});
+        box-shadow:0 0 ${size*3}px ${color+alpha*2});
+        animation-duration:${Math.random()*20+15}s;
+        animation-delay:${Math.random()*10}s;
+      `;
+      container.appendChild(p);
+    }
+  });
+})();
+
+// ============================================================
+// 4. SCROLL-TRIGGERED ANIMATIONS + NAV DOTS
+// ============================================================
+(function(){
+  const reveals = document.querySelectorAll('.reveal');
+  const challenges = document.querySelectorAll('.challenge-block');
+  const navDots = document.querySelectorAll('.nav-dot');
+  const sections = ['hero','product','brief','challenges','future'];
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        // Trigger progress bars
+        entry.target.querySelectorAll('.progress-fill').forEach(bar=>{
+          bar.style.width = bar.style.getPropertyValue('--target-width') || '0%';
+        });
+        // Trigger counters
+        entry.target.querySelectorAll('.counter-val').forEach(el=>{
+          animateCounter(el);
+        });
+      }
+    });
+  },{threshold:0.15});
+
+  reveals.forEach(el=>observer.observe(el));
+
+  const challengeObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.progress-fill').forEach(bar=>{
+          setTimeout(()=>{
+            bar.style.width = bar.style.getPropertyValue('--target-width') || '0%';
+          },300);
+        });
+        entry.target.querySelectorAll('.counter-val').forEach(el=>{
+          animateCounter(el);
+        });
+      }
+    });
+  },{threshold:0.1});
+  challenges.forEach(el=>challengeObserver.observe(el));
+
+  // Nav dots
+  const sectionEls = sections.map(id=>document.getElementById(id)).filter(Boolean);
+  const dotObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navDots.forEach(dot=>{
+          dot.classList.toggle('active', dot.dataset.section===id);
+        });
+      }
+    });
+  },{threshold:0.4});
+  sectionEls.forEach(el=>dotObserver.observe(el));
+
+  navDots.forEach(dot=>{
+    dot.addEventListener('click',()=>{
+      const target = document.getElementById(dot.dataset.section);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+// ============================================================
+// 5. ANIMATED COUNTERS
+// ============================================================
+function animateCounter(el){
+  if(el.dataset.animated) return;
+  el.dataset.animated = '1';
+  const target = parseInt(el.dataset.target)||0;
+  const duration = 1500;
+  const start = performance.now();
+  function update(now){
+    const elapsed = now - start;
+    const progress = Math.min(elapsed/duration,1);
+    const eased = 1-Math.pow(1-progress,3);
+    el.textContent = Math.round(eased*target);
+    if(progress<1) requestAnimationFrame(update);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(update);
+}
+
+// ============================================================
+// 6. 3D CARD TILT EFFECT
+// ============================================================
+(function(){
+  const tiltCards = document.querySelectorAll('[id^="tilt-"]');
+  tiltCards.forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width/2;
+      const cy = rect.height/2;
+      const rotX = (y-cy)/cy * -12;
+      const rotY = (x-cx)/cx * 12;
+      card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
+      card.style.transition = 'transform .1s';
+    });
+    card.addEventListener('mouseleave',()=>{
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)';
+      card.style.transition = 'transform .5s';
+    });
+  });
+})();
+
+// ============================================================
+// 7. HORIZONTAL TIMELINE DRAG SCROLL
+// ============================================================
+(function(){
+  const wrap = document.getElementById('timeline-scroll');
+  if(!wrap) return;
+  let isDown=false, startX, scrollLeft;
+  wrap.addEventListener('mousedown',e=>{
+    isDown=true;
+    wrap.style.cursor='grabbing';
+    startX=e.pageX-wrap.offsetLeft;
+    scrollLeft=wrap.scrollLeft;
+  });
+  wrap.addEventListener('mouseleave',()=>{isDown=false;wrap.style.cursor='grab';});
+  wrap.addEventListener('mouseup',()=>{isDown=false;wrap.style.cursor='grab';});
+  wrap.addEventListener('mousemove',e=>{
+    if(!isDown) return;
+    e.preventDefault();
+    const x=e.pageX-wrap.offsetLeft;
+    const walk=(x-startX)*1.5;
+    wrap.scrollLeft=scrollLeft-walk;
+  });
+})();
+
+// ============================================================
+// 8. ANIMATED GRADIENT BACKGROUND (body)
+// ============================================================
+(function(){
+  let hue = 220;
+  function shiftBg(){
+    hue = (hue+.05)%360;
+    document.body.style.background = `hsl(${hue},80%,3%)`;
+    requestAnimationFrame(shiftBg);
+  }
+  shiftBg();
+})();
+
+// ============================================================
+// 9. GLITCH EFFECT on section titles (periodic)
+// ============================================================
+(function(){
+  const glitchWraps = document.querySelectorAll('.glitch-wrap');
+  glitchWraps.forEach(el=>{
+    setInterval(()=>{
+      el.style.animation='none';
+      void el.offsetWidth;
+      el.style.animation='';
+    }, Math.random()*5000+3000);
+  });
+})();
+
+// MODULE TOGGLE INTERACTION
+(function(){
+  const triggers = document.querySelectorAll('.ff-item.clickable');
+  let currentModule = null;
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', function(){
+      const moduleName = this.dataset.module;
+      const moduleEl = document.getElementById('module-'+moduleName);
+
+      if(!moduleEl) return;
+
+      // If clicking the same module, toggle it
+      if(currentModule === moduleEl){
+        // Close
+        this.classList.remove('active');
+        moduleEl.style.display = 'none';
+        moduleEl.classList.remove('entering');
+        currentModule = null;
+      } else {
+        // Close previous if exists
+        if(currentModule){
+          const prevTrigger = document.querySelector('.ff-item.active');
+          if(prevTrigger) prevTrigger.classList.remove('active');
+          currentModule.style.display = 'none';
+          currentModule.classList.remove('entering');
+        }
+
+        // Open new
+        this.classList.add('active');
+        moduleEl.style.display = 'block';
+        void moduleEl.offsetWidth; // Force reflow
+        moduleEl.classList.add('entering');
+        currentModule = moduleEl;
+
+        // Smooth scroll to module
+        setTimeout(()=>{
+          moduleEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+        }, 100);
+      }
+    });
+  });
+})();
+</script>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-hint">点击任意处关闭</div>
+</div>
+
+<script>
+function openLightbox(src){
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  img.src = src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+// 阻止点击图片本身冒泡关闭
+document.getElementById('lightbox').querySelector('img').addEventListener('click', e => e.stopPropagation());
+</script>
+</body>
+</html>
